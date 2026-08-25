@@ -7,12 +7,19 @@ import { ExactMoment } from "@/components/explore/ExactMoment";
 import { LifeInNumbers } from "@/components/explore/LifeInNumbers";
 import { YourMoment } from "@/components/explore/YourMoment";
 import { WorldSnapshot } from "@/components/world/WorldSnapshot";
+import { ParallelMap } from "@/components/experience/ParallelMap";
+import { LifeAlongsideHistory } from "@/components/life-history/LifeAlongsideHistory";
+import { AtYourAge } from "@/components/age/AtYourAge";
+import { HumanScale } from "@/components/scale/HumanScale";
+import { ShareMoment } from "@/components/explore/ShareMoment";
 import type { ExactMomentData } from "@/lib/moment/astronomy";
 import type { LifeNumbersData } from "@/lib/moment/life-numbers";
 import type { BirthMoment } from "@/lib/moment/resolve-moment";
 import type { Sourced } from "@/lib/sourced";
 import type { WeatherSnapshot } from "@/lib/moment/weather";
 import type { WorldSnapshot as WorldSnapshotData } from "@/lib/worldSnapshot";
+import type { LifeTimelineBeat } from "@/lib/lifeTimeline";
+import type { SharePosterFacts } from "@/lib/shareMoment";
 
 const REVEAL_SEEN_PREFIX = "parallel-you:reveal-seen:";
 
@@ -30,6 +37,9 @@ export function ExploreExperience({
   weather,
   numbers,
   world,
+  lifeHistory,
+  birthUtcIso,
+  share,
 }: {
   moment: BirthMoment;
   encoded: string;
@@ -37,6 +47,9 @@ export function ExploreExperience({
   weather: Sourced<WeatherSnapshot | null>;
   numbers: LifeNumbersData;
   world: WorldSnapshotData;
+  lifeHistory: LifeTimelineBeat[];
+  birthUtcIso: string;
+  share: SharePosterFacts;
 }) {
   const [phase, setPhase] = useState<"pending" | "reveal" | "done">("pending");
 
@@ -75,6 +88,17 @@ export function ExploreExperience({
       <ExactMoment moment={moment} sky={sky} weather={weather} />
       <LifeInNumbers numbers={numbers} birthUtcIso={moment.utcDateTime} />
       <WorldSnapshot snapshot={world} />
+      <ParallelMap
+        birth={
+          moment.latitude != null && moment.longitude != null
+            ? { lat: moment.latitude, lng: moment.longitude }
+            : null
+        }
+      />
+      <LifeAlongsideHistory beats={lifeHistory} />
+      <AtYourAge birthUtcIso={birthUtcIso} />
+      <HumanScale birthUtcIso={birthUtcIso} />
+      <ShareMoment facts={share} sharePath={`/explore?m=${encoded}`} />
     </main>
   );
 }

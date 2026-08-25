@@ -7,6 +7,8 @@ import { resolveBirthMoment } from "@/lib/moment/resolve-moment";
 import { getHistoricalWeather } from "@/lib/moment/weather";
 import { validateBirthMoment } from "@/lib/validation";
 import { getWorldSnapshot } from "@/lib/worldSnapshot";
+import { buildLifeTimeline } from "@/lib/lifeTimeline";
+import { buildSharePosterFacts } from "@/lib/shareMoment";
 
 type ExplorePageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -45,6 +47,10 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
   });
   const numbers = calculateLifeNumbers(instant);
   const world = getWorldSnapshot(moment.date, moment.displayDate);
+  const lifeHistory = buildLifeTimeline(instant);
+  const birthUtcIso =
+    moment.utcDateTime ?? `${moment.date}T${moment.time}:00.000Z`;
+  const share = buildSharePosterFacts({ moment, sky, numbers, world });
 
   return (
     <ExploreExperience
@@ -54,6 +60,9 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
       weather={weather}
       numbers={numbers}
       world={world}
+      lifeHistory={lifeHistory}
+      birthUtcIso={birthUtcIso}
+      share={share}
     />
   );
 }

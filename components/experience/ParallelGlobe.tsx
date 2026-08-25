@@ -3,6 +3,7 @@
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { useMemo } from "react";
+import { useReducedMotion } from "framer-motion";
 import { Color, DoubleSide, Vector3 } from "three";
 import { BIRTH_ACTIVITY } from "@/lib/data/birth-activity";
 
@@ -85,12 +86,15 @@ export function ParallelGlobe({
 }: {
   birth: { lat: number; lng: number } | null;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <Canvas
       camera={{ position: [0, 0.4, 4.2], fov: 42 }}
       dpr={[1, 1.6]}
       gl={{ antialias: true, alpha: true }}
       style={{ background: "transparent" }}
+      aria-label="Interactive globe showing birthplace and statistical birth activity"
     >
       <ambientLight intensity={0.35} />
       <directionalLight position={[4, 2, 3]} intensity={1.1} color="#f2efe9" />
@@ -100,7 +104,7 @@ export function ParallelGlobe({
         enablePan={false}
         minDistance={2.8}
         maxDistance={6.5}
-        autoRotate
+        autoRotate={!reduceMotion}
         autoRotateSpeed={0.35}
         rotateSpeed={0.55}
         enableDamping

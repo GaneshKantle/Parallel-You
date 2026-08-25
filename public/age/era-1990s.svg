@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2218"/>
+      <stop offset="1" stop-color="#0c0b09"/>
+    </linearGradient>
+    <filter id="n">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.85  0 0 0 0 0.78  0 0 0 0 0.62  0 0 0 0.18 0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g)"/>
+  <rect x="180" y="140" width="980" height="620" fill="#12100c" stroke="#d8c7a3" stroke-opacity="0.25"/>
+  <rect x="220" y="190" width="900" height="480" fill="#1c1812"/>
+  <circle cx="1280" cy="430" r="90" fill="none" stroke="#d8c7a3" stroke-opacity="0.2" stroke-width="8"/>
+  <rect width="1600" height="900" filter="url(#n)" opacity="0.35"/>
+</svg>
