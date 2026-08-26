@@ -70,7 +70,7 @@ Facts are typed by provenance:
 | `estimate` | Approximate; shown with a note |
 | `placeholder` / `unavailable` | Not claimed as fact |
 
-Uncertainty is labeled. Empty years stay empty. Estimates (civilization start, age of Earth, etc.) are never presented as exact origins.
+Uncertainty is labeled. Empty years stay empty. Estimates (civilization start, age of Earth, etc.) are never presented as exact origins
 
 ---
 
