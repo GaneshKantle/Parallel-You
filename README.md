@@ -44,7 +44,7 @@ Most comparable sites do one thing: a cosmic calendar, an age counter, a history
 | **Human Scale** | Your lifetime zoomed out through civilization, *Homo sapiens*, Earth, and the universe |
 | **Share** | A quiet poster of what could be known about that night |
 
-**Human Scale** is the closing perspective beat. Alone, “your life is tiny on a cosmic timeline” is not original. Here it matters because the tiny **YOU** marker is the same life whose moon phase, birthplace, and age-10 world you already saw.
+**Human Scale** is the closing perspective beat. Alone, “your life is tiny on a cosmic timeline” is not original. Here it matters because the tiny **YOU** marker is the same life whose moon phase, birthplace, and age-10 world you already saw
 
 ---
 
