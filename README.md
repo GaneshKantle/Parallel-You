@@ -26,7 +26,7 @@ What is unique is the **full sequence around one real birth moment**:
 2. **Sequence** — intimate → historical → cosmic, in one continuous exhibition
 3. **Restraint** — observational tone, sourced facts, empty when unknown — not motivational spam or fake precision
 
-Most comparable sites do one thing: a cosmic calendar, an age counter, a history yearbook, or a globe. Parallel You combines them into a single path that always refers back to the same person.
+Most comparable sites do one thing: a cosmic calendar, an age counter, a history yearbook, or a globe. Parallel You combines them into a single path that always refers back to the same person
 
 ---
 
